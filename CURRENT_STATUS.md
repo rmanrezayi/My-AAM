@@ -2,16 +2,17 @@
 
 Initialized: 2026-12-03
 
-## Memory repository
-- Repository: `rmanrezayi/My-GPT-Memory`
-- Visibility: Private (verified through GitHub)
-- Default branch: `main`
-- Purpose: shared, manually maintained AI continuity context
+## Shared AI memory repository
+- Repository: `rmanrezayi/My-AAM`
+- Repository URL: https://github.com/rmanrezayi/My-AAM
+- Visibility: Private (the user reports that the repository was renamed; confirm visibility in GitHub settings if needed)
+- Default branch: `main` (previously verified; recheck if repository settings change)
+- Purpose: shared, manually maintained continuity context for ChatGPT, Claude, Gemini, and other AI assistants or agents
 - Automatic chat syncing: Not configured. Do not imply conversations are automatically copied here.
 
 ## Active project
 See `projects/FARAKHKART/PROJECT_CONTEXT.md` and `projects/FARAKHKART/HANDOFF.md`.
 
 ## General
-- User wants continuity across ChatGPT, Claude, Gemini, and potentially different accounts.
+- The user wants continuity across AI assistants and potentially different accounts.
 - Prefer durable summaries and handoffs over full raw transcripts.
