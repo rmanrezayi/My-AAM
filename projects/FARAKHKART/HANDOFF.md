@@ -1,3 +1,48 @@
+# FARAKHKART — FK-MAP-007 Checkpoint
+
+- **Task ID:** FK-MAP-007
+- **Executor:** ChatGPT GPT-6
+- **Status:** Southern silhouette pass committed; awaiting independent Gemini visual review.
+- **Date:** 2026-12-04
+
+## Game repository
+- Repository: `rmanrezayi/FarakhKart`
+- Branch: `prototype/fk-map-007-gpt`
+- Base: FK-MAP-006 branch head `bf? no` — exact base commit: `dab3749cab6e1445d5bd6a3ffabc44bc2f07da42` (SVG commit; branch head at FK-MAP-006).
+- Latest JS commit: `fc9ae7034c60d4a4083b12bdf23eaa7b99e653f1`
+- Latest SVG commit: `bff76b7fe65ba67799bcb08651994079742bf52e`
+- Changed files only:
+  - `prototypes/map-round1-grok/world-geometry-v2.js`
+  - `prototypes/map-round1-grok/world-geometry-v2-preview.svg`
+- JS taskId is FK-MAP-007; geometryVersion remains 2.
+- North silhouettes and all eight islands were preserved from FK-MAP-006.
+- Game `main`, v1 geometry, `index.html`, and production files untouched. No PR or merge created.
+
+## Changes
+- Southwest continent: introduced a diagonal lean and narrowed its middle into a distinct strategic isthmus while retaining its north-south elongated form.
+- Southeast continent: reshaped the northwest-facing coast into a concave inlet/bay.
+- SVG preview synchronized with the canonical JS rings.
+
+## Independent geometry checks
+- 4 continents / 8 islands retained.
+- Land ratio: **28.0868%**, within the required 28–32% range.
+- No self-intersections or feature overlaps detected across all 12 features.
+- SVG/JS parity verified for all 12 polygon point lists.
+- Southwest bounding box: 437 × 760 WU; north-south elongation ratio 1.739 (passes the existing >1.4 design check).
+- Southeast remains smaller than both northern continent bounding boxes (passes existing medium-continent design check).
+- Branch compare against FK-MAP-006: ahead 12, behind 0; exactly the two v2 geometry/preview files changed.
+- These are independent coordinate calculations, not a run of the built-in fixture suite or browser/runtime.
+
+## Pending / next
+1. Gemini visually reviews FK-MAP-007, focusing only on the southwest diagonal/isthmus and southeast northwest-facing bay; also confirm north remains visually unchanged.
+2. If approved, proceed to a separate island-arc refinement stage. If review finds a clear geometry defect, make a narrowly scoped correction.
+3. Do not modify production files, v1, `index.html`, northern silhouettes, or islands during this checkpoint.
+
+## Tests not run
+- Built-in fixture suite, browser rendering, raster export, viewport checks, and gameplay integration have not been run or verified.
+
+---
+
 # FARAKHKART — FK-MAP-006 Checkpoint
 
 - **Task ID:** FK-MAP-006
