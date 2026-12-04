@@ -1,3 +1,31 @@
+# FK-MAP-014 — Restore the southeast northwest-facing bay
+
+- Status: geometry revision committed; awaiting Gemini visual review.
+- Game branch: `prototype/fk-map-014-gpt`, based on `prototype/fk-map-013-gpt`.
+- Scope: only the west/northwest coastline of `continent_se` changed relative to FK-MAP-013. The other three continents and all eight islands are coordinate-preserved.
+- Geometry version remains 2; JS taskId is `FK-MAP-014`.
+- Review-driven intent: remove the residual needle-like upper spur, preserve the short/blunt lower cape, create a genuine broad crescent indentation that pushes east/southeast into the continent, and retain an asymmetric northwest-facing mouth. Both bay lips are deliberately broad rather than pointed.
+- Commits:
+  - JS: `54c8cc4e04dfa1a7ad378ff4c1fa1abc434d8690`
+  - SVG: `11978547b3edd536ba57202308b50d22e1216854`
+- Independent coordinate checks:
+  - 12 features total: 4 continents + 8 islands.
+  - Land ratio: **28.00084%**, within the 28–32% target, but extremely close to the lower bound. Any further bay deepening must account for this constraint.
+  - No self-intersections or feature overlaps detected.
+  - All coordinates within 4096×2048 bounds.
+  - JS/SVG coordinate parity confirmed for all 12 features.
+  - Changed-feature comparison against FK-MAP-013: only `continent_se`.
+  - Game branch compare should be checked against FK-MAP-013 before review handoff; no main/production changes.
+- Not run: built-in fixture suite, browser rendering, raster export, viewport checks, gameplay integration.
+- Review gate: send the actual SVG to Gemini. Do not freeze the southeast coast or proceed to island-arc refinement until approved.
+- No PR, merge, production integration, or main-branch changes.
+
+Preview: https://github.com/rmanrezayi/FarakhKart/blob/prototype/fk-map-014-gpt/prototypes/map-round1-grok/world-geometry-v2-preview.svg
+
+Geometry source: https://github.com/rmanrezayi/FarakhKart/blob/prototype/fk-map-014-gpt/prototypes/map-round1-grok/world-geometry-v2.js
+
+---
+
 # FK-MAP-013 — Southeast northwest bay rework
 
 - Status: geometry revision committed; awaiting Gemini visual review.
