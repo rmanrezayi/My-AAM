@@ -724,3 +724,15 @@ The specification and this handoff are being proposed on branch `handoff/fk-map-
 - Source: https://github.com/rmanrezayi/FarakhKart/blob/prototype/fk-map-021-gpt/prototypes/map-round1-grok/world-geometry-v2.js
 - Next action: obtain Gemini visual review of FK-MAP-021's island size variation and strategic arrangement. After that, move to geographic gameplay layers (sea corridors, ports/docks, and land corridors) rather than reopening continent silhouettes.
 - Safeguards: game `main`, production `index.html`, and all four continent rings were not modified; no PR or merge was created.
+
+
+
+## Project direction decision — No aesthetic map edits; prioritize game quality (2026-12-04)
+- User explicitly set a firm project rule: **no more perfectionist/aesthetic map edits**. Project effort must shift toward improving the game itself and meaningful map/gameplay functionality.
+- Gemini approved FK-MAP-021: all eight islands' size variation and strategic arrangement are sufficient; no blocking issue remains. Four continents remain unchanged from approved FK-MAP-020.
+- Treat FK-MAP-021 as the frozen world-geometry baseline for subsequent work. Do not reopen continent or island silhouette edits for visual preference, coastline polish, or minor shape refinements.
+- Geometry changes are permitted only when a demonstrated technical defect or a real gameplay blocker prevents implementation (e.g. invalid geometry, impossible passage, actual route/port collision). Document the evidence and scope narrowly before any such change.
+- Gemini's two non-blocking observations are implementation constraints, not reasons to edit the map now: (1) route the southeast-bay entrance north/northwest of the nearby large island unless a genuine navigation test proves otherwise; (2) keep eastern route lines and UI labels clear of the lower-right map edge.
+- Priority now moves to the existing game: validate and integrate the map through the current HTML image + HTML/SVG overlays + CSS Transform architecture; implement/test strategic sea corridors, ports/docks, land corridors and WU-based movement; produce the 4096×2048 raster; then verify camera, pan/zoom, mobile/desktop viewports, and actual gameplay loops.
+- Preserve the existing game's systems and avoid rebuilding it. No direct main edits, production integration, PR merge, or destructive changes without explicit user approval.
+- This decision supersedes any previous suggestion to continue aesthetic coastline/island iteration. The next work should improve playable systems and measurable game quality, not map appearance.
