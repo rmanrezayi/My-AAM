@@ -1,3 +1,46 @@
+# FARAKHKART — FK-MAP-009 Checkpoint
+
+- **Task ID:** FK-MAP-009
+- **Executor:** ChatGPT GPT-6
+- **Status:** Focused southeast northwest-bay correction committed; awaiting Gemini visual review.
+- **Date:** 2026-12-04
+
+## Game repository
+- Repository: `rmanrezayi/FarakhKart`
+- Branch: `prototype/fk-map-009-gpt`
+- Base: `prototype/fk-map-008-gpt`.
+- JS commit: `786711cb4b9366680d5431c45197be0d72aa209a`.
+- SVG commit: `3be817ecb58a3e6dfd6393b957e8eab55641a550`.
+- Changed files only:
+  - `prototypes/map-round1-grok/world-geometry-v2.js`
+  - `prototypes/map-round1-grok/world-geometry-v2-preview.svg`
+- JS taskId is FK-MAP-009; geometryVersion remains 2.
+- Only `continent_se` ring changed relative to FK-MAP-008. Both northern continents, southwest continent, and all eight islands are byte-for-byte coordinate-preserved.
+- Game `main`, v1 geometry, `index.html`, and production files untouched. No PR or merge created.
+
+## Changes
+- Replaced the narrow V-shaped northwest notch and west-pointing beak-like return with a broader, deeper, asymmetric crescent-shaped bay.
+- Bay now pushes farther east into the southeast continent, interrupting its formerly convex western silhouette.
+- SVG preview synchronized with the canonical JS ring.
+
+## Independent geometry checks
+- 4 continents / 8 islands retained (12 total features).
+- Land ratio: **28.0539%**, within the required 28–32% range.
+- No self-intersections or feature overlaps detected across all 12 features.
+- SVG/JS parity verified for all 12 polygon point lists.
+- Branch compare against FK-MAP-008: ahead 2, behind 0; exactly the two v2 geometry/preview files changed.
+- These are independent coordinate calculations, not a run of the built-in fixture suite or browser/runtime.
+
+## Pending / next
+1. Gemini visually reviews FK-MAP-009, focusing on whether the southeast northwest bay reads as broad, deep and crescent-shaped, with no sharp V notch or beak.
+2. Confirm both northern continents, the southwest continent and all eight islands remain visually unchanged.
+3. If approved, freeze southern continent silhouettes and proceed to the next separately scoped stage.
+
+## Tests not run
+- Built-in fixture suite, browser rendering, raster export, viewport checks, and gameplay integration have not been run or verified.
+
+---
+
 # FARAKHKART — FK-MAP-008 Checkpoint
 
 - **Task ID:** FK-MAP-008
