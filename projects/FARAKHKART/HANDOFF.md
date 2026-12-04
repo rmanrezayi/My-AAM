@@ -8,6 +8,44 @@
 ## Game repository
 - Repository: `rmanrezayi/FarakhKart`
 - Branch: `prototype/fk-map-016-gpt`, based on `prototype/fk-map-015-gpt`.
+- Geometry JS latest commit: `cc5c290d549f478a7549830e6226fca8eb8425d7`.
+- SVG preview latest commit: `dd4a5a0eb3de64890cd48b148d0773397854e98b`.
+- Changed files only: `prototypes/map-round1-grok/world-geometry-v2.js`, `prototypes/map-round1-grok/world-geometry-v2-preview.svg`.
+- Only `continent_se` changed relative to FK-MAP-013; other three continents and all eight islands are coordinate-preserved.
+- No game `main`, production, `index.html`, or gameplay integration changes. No PR or merge.
+
+## Revision intent
+- Removed the former upper hook/spur and replaced it with a short, broad shoulder.
+- Retained a broad lower western cape.
+- Replaced the narrow notch with a much deeper, broad concave shoreline arc extending east/southeast into the continent, with a diagonal northwest-facing mouth.
+- Eastern and southern outer coast and overall continent scale remain unchanged.
+
+## Independent checks
+- 4 continents / 8 islands.
+- Land ratio: **28.0000%** (28.0000389%), narrowly within the 28–32% requirement.
+- No self-intersections or feature overlaps detected across all 12 features.
+- All coordinates within 4096×2048 bounds.
+- Only changed continent relative to FK-MAP-013: `continent_se`.
+- SVG/JS polygon coordinate parity: all 12 match exactly.
+- Compare against FK-MAP-013: ahead 7, behind 0; changed files: prototypes/map-round1-grok/world-geometry-v2-preview.svg, prototypes/map-round1-grok/world-geometry-v2.js.
+- Built-in fixture suite, browser rendering, raster export, viewport checks, and gameplay integration have NOT been run.
+
+## Next
+- Gemini to review the upper hook removal, broad upper shoulder, deep inward bay, diagonal NW-facing mouth, scale, and preservation of other features.
+- Only if approved freeze southern continent silhouettes and proceed to island-arc refinement. Otherwise revise only the requested SE NW coast.
+
+---
+
+# FARAKHKART — FK-MAP-016 Checkpoint
+
+- **Task ID:** FK-MAP-016
+- **Executor:** ChatGPT GPT-6
+- **Status:** Southeast northwest-coast redesign committed; awaiting Gemini visual review.
+- **Date:** 2026-12-04
+
+## Game repository
+- Repository: `rmanrezayi/FarakhKart`
+- Branch: `prototype/fk-map-016-gpt`, based on `prototype/fk-map-015-gpt`.
 - Geometry JS commit: `9dbc456d989c7caee8df60186aa3ff3edeb277f9`.
 - SVG preview commit: `8322f61337b74a8598cadc500338fdc2fc41b448`.
 - Changed files only: `prototypes/map-round1-grok/world-geometry-v2.js`, `prototypes/map-round1-grok/world-geometry-v2-preview.svg`.
