@@ -736,3 +736,14 @@ The specification and this handoff are being proposed on branch `handoff/fk-map-
 - Priority now moves to the existing game: validate and integrate the map through the current HTML image + HTML/SVG overlays + CSS Transform architecture; implement/test strategic sea corridors, ports/docks, land corridors and WU-based movement; produce the 4096×2048 raster; then verify camera, pan/zoom, mobile/desktop viewports, and actual gameplay loops.
 - Preserve the existing game's systems and avoid rebuilding it. No direct main edits, production integration, PR merge, or destructive changes without explicit user approval.
 - This decision supersedes any previous suggestion to continue aesthetic coastline/island iteration. The next work should improve playable systems and measurable game quality, not map appearance.
+
+
+## Game quality task — responsive map orientation fix (2026-12-04)
+- User confirmed the project should now prioritize improving the existing game rather than aesthetic map refinement. FK-MAP-021 remains the frozen geometry baseline.
+- Game repo branch: `feature/responsive-map-orientation-gpt`, based on `main`.
+- Draft PR: https://github.com/rmanrezayi/FarakhKart/pull/2
+- Commit: `15c36233ff6e1d18d5fbbbb6518c0f98dc833c9f`.
+- Only `index.html` changed (4 additions, 2 deletions): landscape viewport now selects `./assets/farakhkart_landscape.jpg`; portrait/square selects `./assets/farakhkart_portrait.png`. `getOrientationMode()` now uses actual viewport width/height, consistent with `fitToViewport()`.
+- Rationale: main's current implementation hard-coded `getOrientationMode()` to return portrait and pointed both asset modes to the portrait image, so landscape mode could never select the landscape asset despite existing landscape-specific CSS and a checked-in landscape asset.
+- Verification: fetched and re-read updated source; GitHub compare confirms one commit and one changed file. No browser/device rotation, overlay alignment, or gameplay runtime test has been run. PR is draft and unmerged.
+- Next: verify on real portrait/landscape viewports (including mobile rotation), check map crop/fit and SVG/DOM overlay alignment, then request review before marking ready. Do not merge without explicit user approval.
