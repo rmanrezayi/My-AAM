@@ -780,3 +780,17 @@ The specification and this handoff are being proposed on branch `handoff/fk-map-
 - Added push-path triggering for the feature branch in workflow commit `ea0eed87ce1d3bff3b2e57c63ab4405e6bc08241`.
 - A fresh run for the corrected head is currently in progress: https://github.com/rmanrezayi/FarakhKart/actions/runs/47407678140. Do not mark the combined suite green until this run completes.
 - PR #4 now includes the viewport test, the gameplay test file, and workflow updates; still draft/unmerged.
+
+
+
+## Game quality task — aspect-aware route detour timing (2026-12-04)
+- Game repo branch: `feature/aspect-aware-route-distance-gpt`, based on the gameplay regression-test branch.
+- Draft PR #6: https://github.com/rmanrezayi/FarakhKart/pull/6
+- Latest commit: `c14a6d0f378e1c8a92fd9ec2c1bbc60070c00d38`.
+- Corrected `computeMissionDurations()`: the straight-line baseline for route detour factor now uses actual horizontal and vertical map scale (`dx * baseW`, `dy * baseH`) rather than multiplying unweighted percentage distance by the map diagonal. This avoids directional timing bias on non-square viewports/maps.
+- Added regression coverage: equal percentage-length horizontal and vertical journeys with equal physical detour ratios must produce equal real and developer-fast travel times.
+- This is an aspect-correct intermediate improvement using current map-space pixels; it is **not** yet the canonical 4096×2048 World-Unit migration. Preserve that distinction. Existing percentage coordinates, SVG route rendering, and mission rules remain intact.
+- CI run: https://github.com/rmanrezayi/FarakhKart/actions/runs/47408445465 was in progress at handoff update time. Do not mark green until the check completes.
+- No map geometry edits, no main modifications, no merge/deployment. PR #6 remains draft.
+- Housekeeping: PR #5 was closed unmerged because the stale snapshot used to start that attempt did not include the already-existing, more complete viewport/gameplay work in PR #4. No changes were merged; the duplicate branch was retained for reference.
+- Next substantial task: introduce a versioned WU coordinate adapter for the canonical 4096×2048 map and define a migration boundary from existing percentage-based portrait/landscape positions. Do not switch live gameplay coordinates until the actual canonical raster and port/dock mapping are integrated and validated.
