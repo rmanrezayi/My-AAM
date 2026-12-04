@@ -1,6 +1,50 @@
 # FARAKHKART — Current Handoff
 
 ## Latest handoff — Grok
+- **Task ID:** FK-MAP-001.1
+- **Stage:** Validation Hardening
+- **Agent:** Grok
+- **Date:** 2026-12-04
+- **Result:** Complete
+- **Game repository:** `rmanrezayi/FarakhKart`
+- **Branch:** `prototype/fk-map-round1-grok`
+- **Commit SHA:** `35ebfcac592c13ba39c3a0fa2735ab70e3e95107`
+- **Parent:** `0cf11ffbf84397407759d0d41103dc103d7c3862`
+- **Changed file:** `prototypes/map-round1-grok/world-geometry.js` only
+- **Coordinates:** unchanged. Rings compared equal to the FK-MAP-001 commit before push.
+- **main:** not modified (`70b304c697ebf92f9432fa60c1889ada71c38869`). No merge.
+
+### Canonical geometry (same 4 continents, 8 islands)
+- Land ratio still 0.2957480549812317
+- `continent_nw`: minY 232, maxY 1137, equator interior span 563.938574938575 WU (2 paired crossings)
+- `continent_ne`: minY 231, maxY 1172, equator interior span 648.905172413793 WU (2 paired crossings)
+- Both pass minY < 992, maxY > 1056, and summed interior span >= 100 WU
+- `validateWorldGeometry().ok === true` after fetch of this commit
+
+### Validator changes
+- Rejects consecutive duplicate vertices, including a repeated closing vertex
+- Rejects zero-length edges and zero-area rings
+- Intersection uses orientation plus onSegment: proper crossings, vertex-on-edge contact, and collinear edge overlap
+- Adjacent edges in one ring are not treated as intersections
+- 180-degree reversals are rejected; an extra collinear vertex continuing forward is allowed
+- No epsilon snapping and no geometry repair
+- Equator crossings use half-open `yMin <= 1024 < yMax`; the 100 WU rule is the sum of interior spans
+
+### Fixture tests executed (all matched expected accept/reject)
+- Accept: plain polygon, forward collinear vertex, adjacent edges, disjoint polygons, equator through a vertex (exactly 2 crossings, span 100), summed spans (4 crossings, span 160)
+- Reject: consecutive duplicate, repeated first vertex, zero-length edge, zero area, 180 reversal, bowtie, vertex-edge contact, collinear overlap, minY == 992, maxY == 1056
+
+### Not done
+- No coordinate edits, no raster, no FK-MAP-002
+- No PR and no merge
+
+### Next
+- Stop. Wait for review. Do not start FK-MAP-002.
+- Resume from commit `35ebfcac592c13ba39c3a0fa2735ab70e3e95107` on `prototype/fk-map-round1-grok`.
+
+## Previous handoff
+
+## Latest handoff — Grok
 - **Task ID:** FK-MAP-001
 - **Stage:** Create World Geometry
 - **Agent:** Grok
