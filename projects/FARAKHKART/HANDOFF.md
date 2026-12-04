@@ -1,3 +1,47 @@
+# FARAKHKART — FK-MAP-008 Checkpoint
+
+- **Task ID:** FK-MAP-008
+- **Executor:** ChatGPT GPT-6
+- **Status:** Southern geometry correction committed; awaiting Gemini visual review.
+- **Date:** 2026-12-04
+
+## Game repository
+- Repository: `rmanrezayi/FarakhKart`
+- Branch: `prototype/fk-map-008-gpt`
+- Base: FK-MAP-007 branch head `bff76b7fe65ba67799bcb08651994079742bf52e`.
+- Latest JS commit: `6b9e0cdc249edff022416cd9100dd64d17be2401`.
+- Latest SVG commit: `6f7a56b2ebcf5e99b53e41925162468a301d7973`.
+- Changed files only:
+  - `prototypes/map-round1-grok/world-geometry-v2.js`
+  - `prototypes/map-round1-grok/world-geometry-v2-preview.svg`
+- JS taskId is FK-MAP-008; geometryVersion remains 2.
+- North continent rings and all eight island rings were preserved from FK-MAP-007.
+- Game `main`, v1 geometry, `index.html`, and production files untouched. No PR or merge created.
+
+## Changes
+- Southwest continent: applied a progressive eastward shear from north to south (about 175 WU of relative shift across its north-south extent) and mild asymmetric widening through the former waist. The intended effect is a genuinely diagonal, less hourglass-like landmass; visual acceptance is pending.
+- Southeast continent: removed the small beak-like return contour and replaced it with a wider, deeper concave crescent-shaped northwest-facing bay.
+- SVG preview synchronized with canonical JS rings.
+
+## Independent geometry checks
+- 4 continents / 8 islands retained.
+- Land ratio: **28.2019%**, within the required 28–32% range.
+- No self-intersections or feature overlaps detected across all 12 features.
+- SVG/JS parity verified for all 12 polygon point lists.
+- Southwest bounding box: 520 × 760 WU; north-south extent remains longer, with a clear progressive eastward shear.
+- Branch compare against FK-MAP-007: ahead 6, behind 0; exactly the two v2 geometry/preview files changed.
+- These are independent coordinate calculations, not a run of the built-in fixture suite or browser/runtime.
+
+## Pending / next
+1. Gemini visually reviews FK-MAP-008, focusing on whether the southwest is now truly diagonal rather than a vertical peanut/hourglass, and whether the southeast northwest bay reads as a broad, deep crescent without a beak.
+2. Confirm north silhouettes and islands remain unchanged.
+3. If approved, proceed to a separate southern island-arc refinement stage. If not, make only the specific contour correction required by review.
+
+## Tests not run
+- Built-in fixture suite, browser rendering, raster export, viewport checks, and gameplay integration have not been run or verified.
+
+---
+
 # FARAKHKART — FK-MAP-007 Checkpoint
 
 - **Task ID:** FK-MAP-007
