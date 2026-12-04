@@ -1,3 +1,53 @@
+# FARAKHKART — FK-MAP-005 Checkpoint
+
+- **Task ID:** FK-MAP-005
+- **Active account:** ChatGPT GPT-6
+- **Next account:** Gemini for independent visual review
+- **Status:** Northern geometry refinement committed on a new isolated prototype branch; awaiting visual review.
+- **Date:** 2026-12-04
+
+## Game repository evidence
+- Repository: `rmanrezayi/FarakhKart`
+- Branch: `prototype/fk-map-005-gpt`
+- Base commit: `8ac900ce891095c02229b8433da271eaaf63d137` (FK-MAP-004 checkpoint)
+- Latest file commits:
+  - Geometry JS: `8c312b537cae20c0827201693f35ec15988006f8`
+  - SVG preview: `310a993bb4fdcbf4be7e1cce04090d19a01f415c`
+- Changed files only:
+  - `prototypes/map-round1-grok/world-geometry-v2.js`
+  - `prototypes/map-round1-grok/world-geometry-v2-preview.svg`
+- The JS metadata taskId is FK-MAP-005; geometryVersion remains 2.
+- Verified that every polygon's SVG points exactly match its corresponding JS ring.
+- Game `main` and production files remain untouched; no PR or merge was created.
+
+## FK-MAP-005 changes
+- Northwest: widened and blunted the eastern peninsula instead of retaining a narrow needle-like cape.
+- Northwest: introduced a deep west-facing bay into the body of the continent.
+- Northeast: introduced a broad, asymmetric northern bay.
+- Northeast: replaced the repeated southern scallops with a less regular sequence of headlands and inlets.
+- Southern continents and all eight islands were not changed.
+
+## Independent geometry checks
+- 4 continents and 8 islands retained.
+- Land ratio: 28.8191% (within 28–32%).
+- No self-intersections or feature overlaps detected by the independent coordinate-check helper.
+- SVG/JS polygon coordinate parity verified for all 12 features.
+- Equator geometry was not modified; previous FK-MAP-004 bounds/crossings are expected to remain unchanged, but no new browser/runtime test was run.
+- Built-in fixture suite, browser rendering, raster export, gameplay integration, and visual naturalness are not verified.
+
+## Next actions
+1. Gemini reviews the FK-MAP-005 SVG visually, focusing only on northern silhouettes, bay depth, peninsula width, and strategic passage.
+2. If visual review identifies clear issues, make a small northern-only correction; otherwise freeze north and move to southern geography.
+3. Do not begin southern edits before this review unless the user explicitly changes direction.
+
+## Restrictions
+- Keep v1, production files, `index.html`, and game `main` untouched.
+- Do not modify southern continents or islands in FK-MAP-005.
+- No merge, PR merge, production integration, or irreversible action without explicit approval.
+- Geometry checks are not browser/runtime tests; do not claim visual acceptance before Gemini review.
+
+---
+
 # FARAKHKART — FK-MAP-004 Checkpoint
 
 - **Task ID:** FK-MAP-004
