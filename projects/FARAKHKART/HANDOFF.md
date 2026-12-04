@@ -1,6 +1,32 @@
 # FARAKHKART — Current Handoff
 
 ## Latest handoff — Grok
+- **Task ID:** FK-MAP-001.2
+- **Stage:** Restore Polygon Containment Validation
+- **Agent:** Grok
+- **Date:** 2026-12-04
+- **Result:** Complete
+- **Branch:** `prototype/fk-map-round1-grok`
+- **Commit SHA:** `d182bf6c73cf698a415334998cd22159c6a0fd84`
+- **Changed file:** `prototypes/map-round1-grok/world-geometry.js` only
+- **Coordinates:** unchanged versus FK-MAP-001.1
+- **main:** not modified. No merge. FK-MAP-002 not started.
+
+### Tests (re-run on the fetched commit)
+- `validateWorldGeometry().ok === true` for the real 4 continents and 8 islands
+- Land ratio still 0.2957480549812317
+- 18/18 fixtures matched: previous 16 plus containment in both argument orders
+- `featuresOverlap` still flags edge crossings, vertex-edge contact, and collinear overlap, and now point-in-polygon both ways
+
+### Not done
+- Raster, renderer, routes, movement, save, FK-MAP-002, PR, merge
+
+### Next
+- Stop for review. Resume from `d182bf6c73cf698a415334998cd22159c6a0fd84`.
+
+## Previous handoff
+
+## Latest handoff — Grok
 - **Task ID:** FK-MAP-001.1
 - **Stage:** Validation Hardening
 - **Agent:** Grok
