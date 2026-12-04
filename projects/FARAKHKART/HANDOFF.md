@@ -778,7 +778,7 @@ The specification and this handoff are being proposed on branch `handoff/fk-map-
 - The first viewport CI attempt exposed a template-literal escaping error in the new test file; fixed in commit `a95cae1196c1d983ab27d7d79bcfe37ec22892a2`.
 - The next run confirmed all 8 viewport/camera tests passed, then failed because the combined branch did not yet contain the gameplay test file from PR #3. Added that existing test file to this combined branch (no changes to its logic) in commit `b6a870a8f780fda2844efce207743943dbf89588`.
 - Added push-path triggering for the feature branch in workflow commit `ea0eed87ce1d3bff3b2e57c63ab4405e6bc08241`.
-- A fresh run for the corrected head is currently in progress: https://github.com/rmanrezayi/FarakhKart/actions/runs/47407678140. Do not mark the combined suite green until this run completes.
+- Corrected-head CI is green: https://github.com/rmanrezayi/FarakhKart/actions/runs/47407700870. The viewport suite passed **8/8** and the gameplay route/travel-time suite passed **5/5**; shared AI handoff validation also passed. Earlier failed runs belong to intermediate commits and are superseded by this successful run.
 - PR #4 now includes the viewport test, the gameplay test file, and workflow updates; still draft/unmerged.
 
 
