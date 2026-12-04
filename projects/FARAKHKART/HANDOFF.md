@@ -1,3 +1,41 @@
+# FARAKHKART — FK-MAP-017 Checkpoint
+
+- **Task ID:** FK-MAP-017
+- **Executor:** ChatGPT GPT-6
+- **Status:** Southeast northwest-coast revision committed; awaiting Gemini visual review.
+- **Date:** 2026-12-04
+
+## Game repository
+- Repository: `rmanrezayi/FarakhKart`
+- Branch: `prototype/fk-map-017-gpt`, based on `prototype/fk-map-016-gpt`.
+- Geometry JS commit: `fabe0fb740cf8782457a1835fee286da6a6764f4`.
+- SVG preview commit: `f3e412ed80d37cf2bc55208ea4aba3a94b37fc55`.
+- Changed files only: `prototypes/map-round1-grok/world-geometry-v2.js`, `prototypes/map-round1-grok/world-geometry-v2-preview.svg`.
+- Only `continent_se` changed relative to FK-MAP-016; the other three continents and all eight islands are coordinate-preserved.
+- No game `main`, production, `index.html`, or gameplay integration changes. No PR or merge.
+
+## Revision intent
+- Removed the former narrow upper hook/spur and replaced it with a short, east-shifted upper shoulder.
+- Reshaped the northwest-facing bay into a wider, continuous concave arc that penetrates east/southeast into the southeast continent.
+- Retained a broad, blunt lower western cape.
+- Eastern and southern outer coastline preserved; overall scale remains medium.
+
+## Independent geometry checks
+- 12 features total: 4 continents + 8 islands.
+- Land ratio: **28.0906%**, within the 28–32% requirement.
+- No self-intersections or feature overlaps detected across all 12 features.
+- All coordinates within 4096×2048 bounds.
+- Only changed feature relative to FK-MAP-016: `continent_se`.
+- SVG/JS polygon coordinate parity: all 12 match exactly.
+- Branch compare against FK-MAP-016: ahead 2, behind 0; exactly the JS geometry and SVG preview files changed.
+- Built-in fixture suite, browser rendering, raster export, viewport checks, and gameplay integration have NOT been run.
+
+## Next
+- Gemini to review whether the upper hook is truly eliminated, the upper shoulder reads broad/blunt, the bay is deep and broad with a northwest-facing opening, the lower cape remains blunt, and scale/other features are preserved.
+- If approved, freeze the continent silhouettes and move to the separate island-arc refinement. If rejected, revise only the SE northwest coast.
+
+---
+
 # FARAKHKART — FK-MAP-016 Checkpoint
 
 - **Task ID:** FK-MAP-016
