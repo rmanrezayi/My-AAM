@@ -8,7 +8,7 @@
 ## Game repository
 - Repository: `rmanrezayi/FarakhKart`
 - Branch: `prototype/fk-map-007-gpt`
-- Base: FK-MAP-006 branch head `bf? no` — exact base commit: `dab3749cab6e1445d5bd6a3ffabc44bc2f07da42` (SVG commit; branch head at FK-MAP-006).
+- Base: FK-MAP-006 branch head `dab3749cab6e1445d5bd6a3ffabc44bc2f07da42`.
 - Latest JS commit: `fc9ae7034c60d4a4083b12bdf23eaa7b99e653f1`
 - Latest SVG commit: `bff76b7fe65ba67799bcb08651994079742bf52e`
 - Changed files only:
@@ -16,6 +16,7 @@
   - `prototypes/map-round1-grok/world-geometry-v2-preview.svg`
 - JS taskId is FK-MAP-007; geometryVersion remains 2.
 - North silhouettes and all eight islands were preserved from FK-MAP-006.
+- Gemini's FK-MAP-006 review approved the northern silhouettes for this stage; the remaining NW upper dome convexity was deemed non-blocking.
 - Game `main`, v1 geometry, `index.html`, and production files untouched. No PR or merge created.
 
 ## Changes
@@ -47,7 +48,7 @@
 
 - **Task ID:** FK-MAP-006
 - **Executor:** ChatGPT GPT-6
-- **Status:** Northern geometry refinement committed; awaiting independent Gemini visual review.
+- **Status:** Northern geometry refinement visually approved by Gemini; superseded by FK-MAP-007.
 - **Date:** 2026-12-04
 
 ## Game repository
