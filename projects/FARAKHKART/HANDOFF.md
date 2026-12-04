@@ -10,8 +10,8 @@
 - Repository: `rmanrezayi/FarakhKart`
 - Branch: `prototype/fk-map-005-gpt`
 - Base commit: `8ac900ce891095c02229b8433da271eaaf63d137` (FK-MAP-004 checkpoint)
-- Latest file commits:
-  - Geometry JS: `8c312b537cae20c0827201693f35ec15988006f8`
+- Latest file commits (after a formatting-preservation follow-up):
+  - Geometry JS: `c8e0abc72628c2ed375d82cd2e1895ee054bddcc`
   - SVG preview: `310a993bb4fdcbf4be7e1cce04090d19a01f415c`
 - Changed files only:
   - `prototypes/map-round1-grok/world-geometry-v2.js`
