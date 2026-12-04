@@ -686,3 +686,14 @@ The specification and this handoff are being proposed on branch `handoff/fk-map-
 - Earlier handoff requested identifying the authoritative map source, comparing checked-in `index.html` with `FARAKHKART_WORLD_ONLY_v1.html`, and understanding the old coordinate/projection pipeline before any production edits.
 - The relationship between those files remains unverified. The current task avoids that blocker by defining a standalone prototype contract; it does not claim the source reconciliation is complete.
 - The previous instruction to preserve Canvas renderer is superseded for the primary world-map prototype by the explicit 2026-12-04 HTML/SVG/CSS decision recorded in this handoff and `DECISIONS.md`. Telegram integration and camera interactions remain preservation requirements.
+
+
+## FK-MAP-019 — SE lower western cape revision (2026-12-04)
+- Game branch: `prototype/fk-map-019-gpt`, based on `prototype/fk-map-018-gpt`; production `main` and `index.html` untouched.
+- Only `prototypes/map-round1-grok/world-geometry-v2.js` and `world-geometry-v2-preview.svg` changed. All features except `continent_se` preserved; upper NW bay shoulder and inner bay arc retained.
+- Lower western cape shortened: west tip moved east from x=2375 to x=2495; lower attachment widened and filled to eliminate the narrow handle/neck silhouette.
+- Latest JS commit: `67d2a80336b969a05ea0e44d60b956ac35a73a46`; SVG commit: `b9f9860a740edcc9915cdb1ea4c76d09f3670d34`.
+- Independent checks: 12 features (4 continents, 8 islands); land ratio 28.0015% (within 28–32%); no self-intersections; JS/SVG coordinate parity true. (The overlap check was performed on the prior intermediate contour; final change only adjusts the same SE cape contour and still needs a fresh full overlap validation.)
+- Built-in fixture suite, browser rendering, raster export, viewport checks, and gameplay integration not run. Awaiting Gemini visual review of FK-MAP-019.
+- Preview: https://github.com/rmanrezayi/FarakhKart/blob/prototype/fk-map-019-gpt/prototypes/map-round1-grok/world-geometry-v2-preview.svg
+- Source: https://github.com/rmanrezayi/FarakhKart/blob/prototype/fk-map-019-gpt/prototypes/map-round1-grok/world-geometry-v2.js
