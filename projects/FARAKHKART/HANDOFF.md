@@ -708,3 +708,19 @@ The specification and this handoff are being proposed on branch `handoff/fk-map-
 - Built-in fixture suite, browser rendering, raster export, viewport checks, and gameplay integration **not run**. Geometry/preview checks are not a visual approval; Gemini review is still required.
 - Preview: https://github.com/rmanrezayi/FarakhKart/blob/prototype/fk-map-020-gpt/prototypes/map-round1-grok/world-geometry-v2-preview.svg
 - Source: https://github.com/rmanrezayi/FarakhKart/blob/prototype/fk-map-020-gpt/prototypes/map-round1-grok/world-geometry-v2.js
+
+
+
+## FK-MAP-021 — Approved continent baseline and strategic island redesign (2026-12-04)
+- User supplied Gemini's independent review of FK-MAP-020: **approved to proceed**; no blocking silhouette/geography issue. The four-continent silhouettes are now treated as frozen baseline for further development. Reopen continent geometry only for a demonstrated technical or gameplay blocker, not aesthetic coastline preference.
+- Game branch: `prototype/fk-map-021-gpt`, created from `prototype/fk-map-020-gpt`.
+- Scope: only the eight southern island rings were redesigned; four continent rings and all their coordinates remain unchanged. Stable island IDs and the two existing region groups were retained.
+- Island design: 3 larger logistics-capable islands (`island_arch_w2`, `island_arch_w4`, `island_arch_e1`) and 5 smaller islands. The central-south group was redistributed into a diagonal chain; the southeast group was retained as a distinct eastern archipelago. This is a first strategic layout pass, pending visual review.
+- JS commit: `8c53adab071716f55b1c597d731beaf74a046d8e`; SVG commit: `464b7b44a056273e3593b0d51f9210adbdbaf6e9`.
+- Independent checks on the latest JS/SVG: 12 total features (4 continents, 8 islands); land ratio **28.0097%**; no self-intersections, inter-feature overlaps, or out-of-bounds vertices detected; SVG/JS coordinate parity true. The two island groups retain a 412 WU bounding-box gap.
+- Important limitation: the module's built-in `runValidationFixtures()` and `validateDesign()` were not executed in a JavaScript runtime. These are independent coordinate/geometry checks, not a claim that the built-in fixtures passed.
+- Browser rendering, raster export, viewport checks, and gameplay integration not run.
+- Preview: https://github.com/rmanrezayi/FarakhKart/blob/prototype/fk-map-021-gpt/prototypes/map-round1-grok/world-geometry-v2-preview.svg
+- Source: https://github.com/rmanrezayi/FarakhKart/blob/prototype/fk-map-021-gpt/prototypes/map-round1-grok/world-geometry-v2.js
+- Next action: obtain Gemini visual review of FK-MAP-021's island size variation and strategic arrangement. After that, move to geographic gameplay layers (sea corridors, ports/docks, and land corridors) rather than reopening continent silhouettes.
+- Safeguards: game `main`, production `index.html`, and all four continent rings were not modified; no PR or merge was created.
