@@ -1,3 +1,31 @@
+# FK-MAP-011 — Southeast northwest bay revision
+
+- Status: geometry prototype checkpoint; awaiting independent Gemini visual review.
+- Game branch: `prototype/fk-map-011-gpt`, based on `prototype/fk-map-010-gpt`.
+- Scope: only `continent_se` ring changed in:
+  - `prototypes/map-round1-grok/world-geometry-v2.js`
+  - `prototypes/map-round1-grok/world-geometry-v2-preview.svg`
+- Geometry version remains 2; JS taskId is `FK-MAP-011`.
+- Revision intent: widen the northwest bay mouth, replace needle-like upper/lower tips with shorter rounded capes, and push the inner crescent farther east/southeast to interrupt the convex western coastline. The southeast continent's overall scale remains medium.
+- Coordinate preservation: northwest continent, northeast continent, southwest continent, and all 8 southern islands are unchanged from FK-MAP-010.
+- Commits:
+  - JS: `5d7f3c1767b6e844ddb0c02eb0a0ed940e7daaee`
+  - SVG: `e77dfb112af321ff7b4437b4d90281a2625e1bc8`
+- Independent checks performed after constructing the candidate:
+  - 12 features total: 4 continents + 8 islands.
+  - Land ratio: **28.0601%**, within the 28–32% target.
+  - No self-intersections or feature overlaps detected.
+  - All coordinates within 4096×2048 bounds.
+  - JS/SVG coordinate parity confirmed.
+  - Only `continent_se` differs from FK-MAP-010.
+- Not run: built-in fixture suite, browser rendering, raster export, viewport checks, gameplay integration.
+- Review gate: send the actual SVG preview to Gemini and wait for APPROVED / NEEDS REVISION. Do not start southern island-arc refinement until this bay is approved.
+- No PR, merge, production integration, or main-branch changes.
+
+Preview: https://github.com/rmanrezayi/FarakhKart/blob/prototype/fk-map-011-gpt/prototypes/map-round1-grok/world-geometry-v2-preview.svg
+
+---
+
 # FARAKHKART — FK-MAP-010 Checkpoint
 
 - **Task ID:** FK-MAP-010
