@@ -760,3 +760,15 @@ The specification and this handoff are being proposed on branch `handoff/fk-map-
 - CI: GitHub Actions run https://github.com/rmanrezayi/FarakhKart/actions/runs/47405725015 completed successfully. Node test output: **5 tests passed, 0 failed**. The first two failed attempts exposed test-harness issues (VM result extraction and injected globals); both were corrected, and the final run is green. AI context handoff check also passed.
 - No browser/device test or visual rendering check was run. PR remains draft and unmerged. `main` untouched.
 - Next substantial batch: extend runtime-level regression coverage for viewport/orientation transitions and overlay coordinate synchronization, then evaluate movement/path-distance assumptions against the frozen FK-MAP-021 world-unit geometry. Do not edit map silhouettes for aesthetics.
+
+
+## Game quality task — responsive viewport, camera and overlay regression suite (2026-12-04)
+- Game repo branch: `test/responsive-map-viewport-gpt`, based on `feature/responsive-map-orientation-gpt` (therefore includes the still-unmerged orientation correction from PR #2).
+- Draft PR: https://github.com/rmanrezayi/FarakhKart/pull/4
+- Latest commit at handoff: `f4b703b5e5dc3ed3ed857c0f26dff58137492fa2`.
+- Added `scripts/responsive-map-viewport.test.mjs`, which extracts the actual production functions from `index.html` and runs them in a Node VM with a mocked viewport/DOM surface. It does not duplicate the map camera logic.
+- Coverage: viewport orientation (including square fallback), portrait/landscape asset switching, mobile landscape width-fit, mobile portrait cover-fit, desktop contain-fit, shared SVG overlay viewBox sizing, camera clamp/centering, camera transform serialization/reset visibility, and screen-to-map percentage coordinate conversion.
+- Updated `.github/workflows/ai-context-check.yml` to run both viewport/camera and gameplay route/travel-time suites under Node 20; added `scripts/**` path trigger.
+- This is mocked runtime logic coverage, not an actual browser/Telegram WebView/physical device test. Touch/pinch behavior and visual map/overlay alignment still require browser/device validation. At the time of this note, the new PR's CI run had not yet been observed; do not report the tests as passed until Actions confirms.
+- PR #4 is draft and unmerged. PR #2 remains open/draft; PR #4 includes its orientation fix as a base dependency. No merge or deployment. Main remains untouched.
+- Next substantial batch: once CI is green, validate WU movement/path-distance conversion against the frozen FK-MAP-021 geometry and inspect port/dock/corridor data for real gameplay blockers. Do not reopen map silhouettes for aesthetics.
