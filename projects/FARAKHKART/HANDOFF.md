@@ -1,5 +1,45 @@
 # FARAKHKART — Current Handoff
 
+## Latest handoff — Grok
+- **Task ID:** FK-MAP-001
+- **Stage:** Create World Geometry
+- **Agent:** Grok
+- **Date:** 2026-12-04
+- **Result:** Complete
+- **Game repository:** `rmanrezayi/FarakhKart`
+- **Branch:** `prototype/fk-map-round1-grok`
+- **Commit SHA:** `0cf11ffbf84397407759d0d41103dc103d7c3862`
+- **Parent:** `70b304c697ebf92f9432fa60c1889ada71c38869` (`main` was not modified; `main` still at that SHA)
+- **Changed file:** `prototypes/map-round1-grok/world-geometry.js` only
+- **Not changed:** `main`, `index.html`, production, raster, renderer, routes, movement, saves
+
+### Geometry
+- Plane: 4096×2048 world units, aspect exactly 2:1, equator Y=1024
+- Continents (4): `continent_nw`, `continent_ne`, `continent_sw`, `continent_se`
+- Islands (8, all southern): `island_s1` … `island_s8`
+- Coordinates are `[x, y]` world units, not display pixels
+
+### Tests executed (validator inside the same file, re-run on the fetched commit)
+- `validateWorldGeometry().ok === true`
+- Continent count 4; island count 8
+- Unique ids; all points inside [0,4096]×[0,2048]
+- Shoelace land area 2480914.5 WU²
+- Land ratio **0.295748** (28–32% pass; target band)
+- Equator interior span: NW 563.94 WU, NE 648.91 WU (both cross Y=1024)
+- Southern continents and all islands have minimum Y > 1024
+- No proper self-intersections; no edge/vertex/midpoint overlaps between polygons
+- Areas (WU²): NW 642491, NE 775254.5, SW 383305.5, SE 452750.5; islands about 20.9k–36.3k each
+
+### Not done
+- Raster export, HTML/SVG renderer, corridors, movement, save/migration
+- No PR opened and no merge
+
+### Next
+- FK-MAP-002 (suggested): deterministic 4096×2048 raster export from this polygon file, still only on `prototype/fk-map-round1-grok`
+- Resume from commit `0cf11ffbf84397407759d0d41103dc103d7c3862`
+
+## Previous handoff
+
 ## Latest handoff
 - **Task ID:** FK-MAP-BUILD-SPEC-004
 - **Stage:** Final MVP Map Build Specification
