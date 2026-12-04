@@ -1,3 +1,50 @@
+# FARAKHKART — FK-MAP-004 Checkpoint
+
+- **Task ID:** FK-MAP-004
+- **Active account:** ChatGPT GPT-6
+- **Next account:** Gemini for independent visual review
+- **Status:** First northern-continent silhouette refinement committed to the game prototype branch; awaiting visual review.
+- **Date:** 2026-12-04
+
+## Game repository evidence
+- Repository: `rmanrezayi/FarakhKart`
+- Branch: `prototype/fk-map-round1-grok`
+- Latest commit: `8ac900ce891095c02229b8433da271eaaf63d137`
+- Base checkpoint: `7d9fb2e60008c1e4e9efc7d5ac3766d29fc63d02`
+- Changed files only:
+  - `prototypes/map-round1-grok/world-geometry-v2.js`
+  - `prototypes/map-round1-grok/world-geometry-v2-preview.svg`
+- v1 geometry, `index.html`, production files, and game `main` were not modified. No PR or merge was created.
+
+## FK-MAP-004 changes
+- Reworked the northwest continent's eastern coast into a deeper concavity with a projecting cape/peninsula system.
+- Added a west-pointing headland to the northeast continent to create a more articulated central-northern maritime passage.
+- Updated the SVG preview from the v2 geometry.
+- Southern continents and all eight islands remain unchanged.
+
+## Independent geometry checks
+- 4 continents and 8 islands retained.
+- Land area: 2,425,197.5 WU².
+- Land ratio: 28.9106% (within 28–32%).
+- Northwest equator: 2 crossings, interior span 658.66 WU; minY 274, maxY 1204.
+- Northeast equator: 4 crossings, interior span 1211.26 WU; minY 356, maxY 1168.
+- No self-intersections or feature overlaps detected in the independent geometry check.
+- Northern bounding-box gap: 203 WU.
+- Built-in fixture suite, browser rendering, raster output, and gameplay integration were not run/verified.
+
+## Pending
+1. Gemini reviews the updated SVG visually; confirm whether the northern silhouettes and central passage are successful.
+2. Only after review, decide whether to refine further or proceed to southern continents.
+3. Keep v1, production files, and `main` untouched.
+
+## Restrictions
+- No merge, PR merge, production integration, or main-branch change without explicit user approval.
+- Do not change southern continents/islands in this task.
+- No image generation or replacement artwork.
+- Treat measured checks above as independent geometry checks, not as browser/runtime test results.
+
+---
+
 # FARAKHKART — Current Handoff
 
 ## Latest handoff
