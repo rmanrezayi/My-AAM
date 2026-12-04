@@ -1,3 +1,42 @@
+# FARAKHKART — FK-MAP-006 Checkpoint
+
+- **Task ID:** FK-MAP-006
+- **Executor:** ChatGPT GPT-6
+- **Status:** Northern geometry refinement committed; awaiting independent Gemini visual review.
+- **Date:** 2026-12-04
+
+## Game repository
+- Repository: `rmanrezayi/FarakhKart`
+- Branch: `prototype/fk-map-006-gpt`
+- Base: `prototype/fk-map-005-gpt` at `c8e0abc72628c2ed375d82cd2e1895ee054bddcc`
+- Geometry JS commit: `75d3ebd1f50848dab0d794b52fc48519f996c89e`
+- SVG preview commit: `dab3749cab6e1445d5bd6a3ffabc44bc2f07da42`
+- Only changed files: `prototypes/map-round1-grok/world-geometry-v2.js`, `prototypes/map-round1-grok/world-geometry-v2-preview.svg`
+- JS taskId updated to FK-MAP-006; geometryVersion remains 2.
+- Verified all 12 SVG polygon point lists exactly match their corresponding JS rings.
+- Game `main` untouched; no PR or merge created.
+
+## Changes
+- NW eastern peninsula: irregularized both edges while retaining a broad, usable form and the central sea passage.
+- NW western coast: replaced the sharp shallow notch with a broader, deeper, curved bay, also interrupting the upper-left convex arc.
+- NE northern coast: deepened and rounded the bay, removing the narrow upward spike.
+- Southern continents and all eight islands unchanged.
+
+## Independent geometry checks
+- 4 continents / 8 islands retained.
+- Land ratio: 28.3178%, within the required 28–32% range.
+- No self-intersections detected in either edited northern polygon.
+- No overlaps among all 12 features detected.
+- SVG/JS parity: all 12 features match.
+- No browser rendering, built-in fixture suite, raster export, or gameplay integration test has been run. Visual acceptance remains pending Gemini.
+
+## Next
+1. Send the FK-MAP-006 SVG preview to Gemini for northern-only review.
+2. If approved, freeze northern silhouettes and proceed to southern geography; if not, do one narrowly scoped correction.
+3. Do not modify production files, v1, index.html, southern continents, or islands.
+
+---
+
 # FARAKHKART — FK-MAP-005 Checkpoint
 
 - **Task ID:** FK-MAP-005
