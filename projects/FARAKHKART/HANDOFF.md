@@ -1,3 +1,43 @@
+# FARAKHKART — FK-MAP-018 Checkpoint (technical repair; visual review pending)
+
+- **Task ID:** FK-MAP-018
+- **Executor:** ChatGPT GPT-6
+- **Status:** Geometry repair committed and independently checked; awaiting Gemini visual review.
+- **Date:** 2026-12-04
+
+## Game repository
+- Repository: `rmanrezayi/FarakhKart`
+- Branch: `prototype/fk-map-018-gpt`, based on `prototype/fk-map-017-gpt`.
+- Latest JS commit: `b64b5975702742b8992be1b12c601c94c525ad2b`.
+- Latest SVG commit: `7b57d2ba6c8cbef2ff41a96b70dd6ced15ac1af0`.
+- Changed files only: `prototypes/map-round1-grok/world-geometry-v2.js`, `prototypes/map-round1-grok/world-geometry-v2-preview.svg`.
+- Only `continent_se` changed relative to FK-MAP-017; other three continents and all eight islands are coordinate-preserved.
+- No changes to game `main`, production files, `index.html`, renderer, or gameplay integration. No PR or merge.
+
+## Repair intent
+- Fixed the lower western cape contour that had a thin neck and bulbous tip.
+- Shifted the cape tip eastward, broadened the cape attachment, and routed the shoreline to avoid the previous crossing.
+- Preserved the upper shoulder and broad northwest-facing bay mouth.
+
+## Independent geometry checks
+- 12 features: 4 continents + 8 islands.
+- Land ratio: **28.0833%**, within the 28–32% requirement.
+- No self-intersections, feature overlaps, or out-of-bounds vertices detected across all 12 features.
+- SVG/JS polygon coordinate parity: all 12 features match exactly.
+- All other features except `continent_se` match FK-MAP-017 exactly.
+- Compare against FK-MAP-017: ahead 6, behind 0; only the JS geometry and SVG preview files changed.
+- Built-in fixture suite, browser rendering, raster export, viewport checks, and gameplay integration have NOT been run.
+
+## Next
+- Gemini should compare FK-MAP-018 directly against FK-MAP-017 and review the lower western cape for a short, broad, blunt shape without a pinched neck or bulbous knob; confirm the west tip shifted east/northeast and the lower edge broadened; confirm the upper shoulder and broad NW bay mouth remain intact; confirm medium scale and preservation of the other three continents and eight islands.
+- Verdict requested: APPROVED / NEEDS REVISION. Do not freeze the southeast coast or proceed to island-arc refinement until visual approval.
+
+Preview: https://github.com/rmanrezayi/FarakhKart/blob/prototype/fk-map-018-gpt/prototypes/map-round1-grok/world-geometry-v2-preview.svg
+
+Geometry source: https://github.com/rmanrezayi/FarakhKart/blob/prototype/fk-map-018-gpt/prototypes/map-round1-grok/world-geometry-v2.js
+
+---
+
 # FARAKHKART — FK-MAP-017 Checkpoint
 
 - **Task ID:** FK-MAP-017
