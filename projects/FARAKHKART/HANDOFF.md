@@ -1,3 +1,52 @@
+# FARAKHKART — FK-MAP-010 Checkpoint
+
+- **Task ID:** FK-MAP-010
+- **Executor:** ChatGPT GPT-6
+- **Status:** Focused southeast northwest-bay correction committed; awaiting Gemini visual review.
+- **Date:** 2026-12-04
+
+## Game repository
+- Repository: `rmanrezayi/FarakhKart`
+- Branch: `prototype/fk-map-010-gpt`
+- Base: `prototype/fk-map-009-gpt`.
+- Latest JS commit: `902f4bd16dc1d767ba01ae94b55f9bd9b1993f3d`.
+- Latest SVG commit: `18bf673fccea3ce634c11b11b9ccc3dcea704666`.
+- Changed files only:
+  - `prototypes/map-round1-grok/world-geometry-v2.js`
+  - `prototypes/map-round1-grok/world-geometry-v2-preview.svg`
+- JS taskId is FK-MAP-010; geometryVersion remains 2.
+- Only `continent_se` ring changed relative to FK-MAP-009. Both northern continents, southwest continent, and all eight islands are coordinate-preserved.
+- Game `main`, v1 geometry, `index.html`, and production files untouched. No PR or merge created.
+
+## Gemini feedback on FK-MAP-009
+- Gemini confirmed the southeast continent's scale was preserved and all other continent/island geometry remained unchanged.
+- The bay had become deeper, but its mouth remained narrow and fork-like, with sharp beak-like projections and a V-shaped inner end. Gemini did not approve freezing the four continent silhouettes.
+
+## Changes in FK-MAP-010
+- Reworked only the northwest-facing coast of the southeast continent.
+- Removed the narrow fork/claw contour and replaced it with a continuous, broad asymmetric crescent-shaped indentation.
+- Shortened and softened the former pointed returns; the bay now opens across a wider northwest-facing mouth.
+- SVG preview synchronized with the canonical JS ring.
+
+## Independent geometry checks
+- 4 continents / 8 islands retained (12 total features).
+- Land ratio: **28.02695%**, within the required 28–32% range, with a narrow margin above the lower bound.
+- No self-intersections or feature overlaps detected across all 12 features.
+- SVG/JS parity verified for all 12 polygon point lists.
+- Changed-feature comparison against FK-MAP-009: only `continent_se`.
+- Game branch compare against FK-MAP-009: ahead 6, behind 0; exactly the two v2 geometry/preview files changed (multiple sequential commits were used to keep file updates isolated).
+- These are independent coordinate calculations, not a run of the built-in fixture suite or browser/runtime.
+
+## Pending / next
+1. Gemini visually reviews FK-MAP-010, focusing on whether the bay now reads as a broad, open crescent with no claw-like prongs or sharp V-shaped termination.
+2. Confirm both northern continents, the southwest continent, and all eight islands remain visually unchanged.
+3. If approved, freeze the four continent silhouettes for this stage and proceed to a separately scoped southern island-arc refinement. If not, make only the specific remaining southeast-coast correction.
+
+## Tests not run
+- Built-in fixture suite, browser rendering, raster export, viewport checks, and gameplay integration have not been run or verified.
+
+---
+
 # FARAKHKART — FK-MAP-009 Checkpoint
 
 - **Task ID:** FK-MAP-009
