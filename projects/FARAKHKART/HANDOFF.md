@@ -54,3 +54,10 @@
 
 ## My-AAM update status
 The specification and this handoff are being proposed on branch `handoff/fk-map-build-spec-004`. They are not on `main` unless and until the PR is reviewed and merged.
+
+
+## Historical handoff context retained
+- The shared AI instruction/context system was added to `rmanrezayi/FarakhKart` in PR #1 and was confirmed merged into the game repository's `main`. That PR changed documentation/workflow context only; it did not change game code.
+- Earlier handoff requested identifying the authoritative map source, comparing checked-in `index.html` with `FARAKHKART_WORLD_ONLY_v1.html`, and understanding the old coordinate/projection pipeline before any production edits.
+- The relationship between those files remains unverified. The current task avoids that blocker by defining a standalone prototype contract; it does not claim the source reconciliation is complete.
+- The previous instruction to preserve Canvas renderer is superseded for the primary world-map prototype by the explicit 2026-12-04 HTML/SVG/CSS decision recorded in this handoff and `DECISIONS.md`. Telegram integration and camera interactions remain preservation requirements.
