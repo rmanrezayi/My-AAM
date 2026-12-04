@@ -1,3 +1,45 @@
+# FARAKHKART — FK-MAP-015 Checkpoint
+
+- **Task ID:** FK-MAP-015
+- **Executor:** ChatGPT GPT-6
+- **Status:** Southeast northwest-coast bay revision committed; awaiting Gemini visual review.
+- **Date:** 2026-12-04
+
+## Game repository
+- Repository: `rmanrezayi/FarakhKart`
+- Branch: `prototype/fk-map-015-gpt`, based on `prototype/fk-map-013-gpt`.
+- Latest geometry JS commit: `06c72fc064775932644a923fc2dab827667652fc`.
+- SVG preview commit: `623f802e7b74cc9b0a79bb66b6b8bca8f741cecf`.
+- Changed files only: `prototypes/map-round1-grok/world-geometry-v2.js`, `prototypes/map-round1-grok/world-geometry-v2-preview.svg`.
+- Only `continent_se` changed relative to FK-MAP-013; both northern continents, southwest continent, and all eight islands are coordinate-preserved.
+- No changes to game `main`, production files, `index.html`, or gameplay integration. No PR or merge created.
+
+## Changes
+- Removed the tiny needle-like northwest spur.
+- Retained a short, broad lower western cape and a blunter upper shoulder.
+- Replaced the nearly straight west coast with a pronounced concave arc that pushes east into the southeast landmass; the bay mouth runs diagonally northwest rather than horizontally west.
+- Kept the southeast continent's eastern and southern coasts unchanged.
+
+## Independent geometry checks
+- 4 continents / 8 islands (12 total features).
+- Land ratio: **28.0872%**, within 28–32%.
+- No self-intersections or feature overlaps detected across all 12 features.
+- All coordinates within 4096×2048 bounds.
+- Only changed feature: `continent_se`.
+- SVG/JS parity: all 12 polygon point lists match exactly.
+- Branch compare against FK-MAP-013: ahead 3, behind 0; changed files: prototypes/map-round1-grok/world-geometry-v2-preview.svg, prototypes/map-round1-grok/world-geometry-v2.js.
+- These are independent coordinate checks, not built-in fixtures, browser rendering, raster export, viewport, or gameplay tests.
+
+## Pending / next
+1. Gemini visually reviews FK-MAP-015 against FK-MAP-013, focusing on removal of the small upper spur, a real deep inward bay, broad blunt endpoints, and a northwest-facing diagonal mouth.
+2. Confirm all other continents and eight islands remain visually unchanged.
+3. If approved, freeze southern continent silhouettes and move to the separate island-arc refinement stage. If rejected, make only the specifically requested northwest-coast correction.
+
+## Tests not run
+- Built-in fixture suite, browser rendering, raster export, viewport checks, and gameplay integration have not been run or verified.
+
+---
+
 # FK-MAP-014 — Restore the southeast northwest-facing bay
 
 - Status: geometry revision committed; awaiting Gemini visual review.
