@@ -747,3 +747,16 @@ The specification and this handoff are being proposed on branch `handoff/fk-map-
 - Rationale: main's current implementation hard-coded `getOrientationMode()` to return portrait and pointed both asset modes to the portrait image, so landscape mode could never select the landscape asset despite existing landscape-specific CSS and a checked-in landscape asset.
 - Verification: fetched and re-read updated source; GitHub compare confirms one commit and one changed file. No browser/device rotation, overlay alignment, or gameplay runtime test has been run. PR is draft and unmerged.
 - Next: verify on real portrait/landscape viewports (including mobile rotation), check map crop/fit and SVG/DOM overlay alignment, then request review before marking ready. Do not merge without explicit user approval.
+
+
+## Game quality task — gameplay route and travel-time regression suite (2026-12-04)
+- User asked to increase task size and work in longer, more substantial delivery batches. This batch establishes automated protection for core gameplay logic without rewriting the existing game.
+- Game repo branch: `test/gameplay-route-regressions-gpt`, based on `main`.
+- Draft PR: https://github.com/rmanrezayi/FarakhKart/pull/3
+- Latest commit: `d430e3571020eeca852b683a40e688c4b52aaa99`.
+- Changed files: `scripts/gameplay-regressions.test.mjs` and existing `.github/workflows/ai-context-check.yml`. No `index.html`, renderer, map geometry, assets, Telegram integration, or gameplay implementation changed.
+- Test suite extracts the live `generateMultiRoutes()`, `computeMissionDurations()`, and `ISLANDS_BY_MODE` configuration from `index.html`; it does not duplicate their implementation.
+- Coverage: unique island IDs; valid island/dock percentage coordinates; positive base travel/reward values; all island-pair route endpoint and bounds checks for both portrait and landscape configurations; fast vs safe route length ordering; finite land/naval/mithril travel and stay durations; developer fast-travel window; rapid-war override; travel-ramp cap.
+- CI: GitHub Actions run https://github.com/rmanrezayi/FarakhKart/actions/runs/47405725015 completed successfully. Node test output: **5 tests passed, 0 failed**. The first two failed attempts exposed test-harness issues (VM result extraction and injected globals); both were corrected, and the final run is green. AI context handoff check also passed.
+- No browser/device test or visual rendering check was run. PR remains draft and unmerged. `main` untouched.
+- Next substantial batch: extend runtime-level regression coverage for viewport/orientation transitions and overlay coordinate synchronization, then evaluate movement/path-distance assumptions against the frozen FK-MAP-021 world-unit geometry. Do not edit map silhouettes for aesthetics.
