@@ -1,3 +1,32 @@
+# FK-MAP-013 — Southeast northwest bay rework
+
+- Status: geometry revision committed; awaiting Gemini visual review.
+- Game branch: `prototype/fk-map-013-gpt`, based on `prototype/fk-map-012-gpt`.
+- Scope: only the west/northwest coastline of `continent_se` is redesigned; no other feature geometry was changed relative to FK-MAP-011.
+- Geometry version remains 2; JS taskId is `FK-MAP-013`.
+- Review-driven intent: eliminate both long needle-like westward prongs, use short/blunt broad cape transitions, and shift the upper shoulder east of the lower cape so the bay mouth faces northwest diagonally rather than horizontally west. Keep the southeast continent medium-sized.
+- The canonical JS was reconstructed from the known-good FK-MAP-011 source before applying the new southeast ring; this also avoids carrying forward a malformed continent-segment representation returned in the FK-MAP-012 JS fetch.
+- Commits:
+  - JS: `22fb9969290d50781694478b7923ad1b10561e61`
+  - SVG: `3499191eac8d170c538f3cd1a491baaddd5e819f`
+- Independent coordinate checks:
+  - 12 features total: 4 continents + 8 islands.
+  - Land ratio: **28.1366%**, within the 28–32% target.
+  - No self-intersections or feature overlaps detected.
+  - All coordinates within 4096×2048 bounds.
+  - JS/SVG coordinate parity confirmed for all 12 features.
+  - Changed-feature comparison against FK-MAP-011: only `continent_se`.
+  - Game branch compare against FK-MAP-012: ahead 2, behind 0; exactly the JS geometry and SVG preview files changed.
+- Not run: built-in fixture suite, browser rendering, raster export, viewport checks, gameplay integration.
+- Review gate: send the actual SVG to Gemini. Do not freeze the southeast coast or proceed to island-arc refinement until approved.
+- No PR, merge, production integration, or main-branch changes.
+
+Preview: https://github.com/rmanrezayi/FarakhKart/blob/prototype/fk-map-013-gpt/prototypes/map-round1-grok/world-geometry-v2-preview.svg
+
+Geometry source: https://github.com/rmanrezayi/FarakhKart/blob/prototype/fk-map-013-gpt/prototypes/map-round1-grok/world-geometry-v2.js
+
+---
+
 # FK-MAP-012 — Open northwest bay revision
 
 - Status: geometry prototype checkpoint; awaiting Gemini visual review.
