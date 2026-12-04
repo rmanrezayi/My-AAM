@@ -1,3 +1,41 @@
+# FARAKHKART — FK-MAP-016 Checkpoint
+
+- **Task ID:** FK-MAP-016
+- **Executor:** ChatGPT GPT-6
+- **Status:** Southeast northwest-coast redesign committed; awaiting Gemini visual review.
+- **Date:** 2026-12-04
+
+## Game repository
+- Repository: `rmanrezayi/FarakhKart`
+- Branch: `prototype/fk-map-016-gpt`, based on `prototype/fk-map-015-gpt`.
+- Geometry JS commit: `9dbc456d989c7caee8df60186aa3ff3edeb277f9`.
+- SVG preview commit: `8322f61337b74a8598cadc500338fdc2fc41b448`.
+- Changed files only: `prototypes/map-round1-grok/world-geometry-v2.js`, `prototypes/map-round1-grok/world-geometry-v2-preview.svg`.
+- Only `continent_se` changed relative to FK-MAP-013; other three continents and all eight islands are coordinate-preserved.
+- No game `main`, production, `index.html`, or gameplay integration changes. No PR or merge.
+
+## Revision intent
+- Remove the upper hook/spur entirely and replace it with a short, broad shoulder.
+- Retain the already broad lower western cape.
+- Carve a substantially deeper and wider concave shoreline arc east/southeast into the continent, producing a diagonal northwest-facing bay mouth rather than a narrow west/southwest slit.
+- Keep eastern and southern outer coast and overall continent scale unchanged.
+
+## Independent checks
+- 4 continents / 8 islands.
+- Land ratio: **28.0872%**, within 28–32%.
+- No self-intersections or feature overlaps detected across all 12 features.
+- All coordinates within 4096×2048 bounds.
+- Only changed continent relative to FK-MAP-013: `continent_se`.
+- SVG/JS polygon coordinate parity: all 12 match exactly.
+- Compare against FK-MAP-015: ahead 2, behind 0; changed files: .
+- Built-in fixture suite, browser rendering, raster export, viewport checks, and gameplay integration have NOT been run.
+
+## Next
+- Gemini to review the upper hook removal, broad upper shoulder, deep inward bay, diagonal NW-facing mouth, scale, and preservation of other features.
+- Only if approved freeze southern continent silhouettes and proceed to island-arc refinement. Otherwise revise only the requested SE NW coast.
+
+---
+
 # FARAKHKART — FK-MAP-015 Checkpoint
 
 - **Task ID:** FK-MAP-015
